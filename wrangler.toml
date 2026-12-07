@@ -4,7 +4,9 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
+# آدرس REST API افزونه وردپرس را با دامنه واقعی فروشگاه جایگزین کنید.
 WP_API_URL = "https://mrmotori.shop/wp-json/motoriii-telegram/v1/import"
+# فاصله جمع‌آوری پیام‌های یک آلبوم (میلی‌ثانیه).
 ALBUM_DEBOUNCE_MS = "2200"
 
 [[durable_objects.bindings]]
