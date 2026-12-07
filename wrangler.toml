@@ -1,0 +1,16 @@
+name = "tgwoo-bot"
+main = "wordpress-plugin/motoriii-telegram-product-bot/docs/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+WP_API_URL = "https://mrmotori.shop/wp-json/motoriii-telegram/v1/import"
+ALBUM_DEBOUNCE_MS = "2200"
+
+[[durable_objects.bindings]]
+name = "ALBUMS"
+class_name = "AlbumCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AlbumCoordinator"]
