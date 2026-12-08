@@ -1,0 +1,18 @@
+{
+  "name": "tgwoo-bot",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Cloudflare Worker bridge between Telegram and WooCommerce",
+  "scripts": {
+    "build:cloudflare": "node scripts/prepare-worker.js",
+    "test": "node --test",
+    "deploy:cloudflare": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

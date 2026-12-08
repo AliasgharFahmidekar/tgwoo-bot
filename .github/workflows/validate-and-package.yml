@@ -1,0 +1,60 @@
+name: Validate and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Install build dependencies
+        run: npm install
+
+      - name: Extract Worker and plugin sources
+        run: npm run build:cloudflare
+
+      - name: Test product message parser
+        run: npm test
+
+      - name: Check Worker JavaScript syntax
+        run: node --check wordpress-plugin/motoriii-telegram-product-bot/docs/worker.js
+
+      - name: Check WordPress plugin PHP syntax
+        run: php -l wordpress-plugin/motoriii-telegram-product-bot/motoriii-telegram-product-bot.php
+
+      - name: Verify Wrangler config matches plugin docs
+        run: cmp wrangler.toml wordpress-plugin/motoriii-telegram-product-bot/docs/wrangler.toml
+
+      - name: Build installable WordPress plugin ZIP
+        run: |
+          mkdir -p dist
+          cd wordpress-plugin
+          zip -qr ../dist/motoriii-telegram-product-bot.zip motoriii-telegram-product-bot
+
+      - name: Upload WordPress plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: motoriii-telegram-product-bot
+          path: dist/motoriii-telegram-product-bot.zip
+          if-no-files-found: error
+          retention-days: 30
