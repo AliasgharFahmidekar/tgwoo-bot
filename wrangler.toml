@@ -2,6 +2,8 @@ name = "tgwoo-bot"
 main = "wordpress-plugin/motoriii-telegram-product-bot/docs/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# Keep runtime variables managed in the Cloudflare dashboard on future deployments.
+keep_vars = true
 
 [vars]
 # آدرس REST API افزونه وردپرس را با دامنه واقعی فروشگاه جایگزین کنید.

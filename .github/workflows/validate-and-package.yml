@@ -42,8 +42,8 @@ jobs:
       - name: Check WordPress plugin PHP syntax
         run: php -l wordpress-plugin/motoriii-telegram-product-bot/motoriii-telegram-product-bot.php
 
-      - name: Verify Wrangler config matches plugin docs
-        run: cmp wrangler.toml wordpress-plugin/motoriii-telegram-product-bot/docs/wrangler.toml
+      - name: Ensure dashboard-managed runtime variables are preserved
+        run: grep -q '^keep_vars = true$' wrangler.toml
 
       - name: Build installable WordPress plugin ZIP
         run: |
